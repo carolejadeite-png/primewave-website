@@ -1,28 +1,57 @@
-const menuButton = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.primary-nav');
+// PRIMEWAVE MEDIA - WEBSITE FUNCTIONALITY
 
-if (menuButton && nav) {
-  menuButton.addEventListener('click', () => {
+// Mobile navigation
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('.header nav');
+
+if (menu && nav) {
+  menu.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('open');
-    menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    menu.setAttribute('aria-expanded', String(isOpen));
+    menu.setAttribute(
+      'aria-label',
+      isOpen ? 'Close menu' : 'Open menu'
+    );
   });
 
-  nav.querySelectorAll('a').forEach((link) => {
+  nav.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       nav.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Open navigation');
+      menu.setAttribute('aria-expanded', 'false');
     });
   });
 }
 
+// Automatic copyright year
 const year = document.querySelector('#year');
-if (year) year.textContent = new Date().getFullYear();
 
-const params = new URLSearchParams(window.location.search);
-const status = document.querySelector('#form-status');
-if (params.get('success') === 'true' && status) {
-  status.textContent = 'Thank you. Your enquiry has been submitted successfully. PrimeWave will review your message.';
-  status.classList.add('success');
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
+
+// Enquiry form
+const form = document.querySelector('#contact-form');
+
+if (form) {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const name = document.querySelector('#name').value.trim();
+    const company = document.querySelector('#company').value.trim();
+    const topic = document.querySelector('#topic').value;
+    const message = document.querySelector('#message').value.trim();
+
+    const subject = encodeURIComponent(
+      `PrimeWave Enquiry - ${topic}`
+    );
+
+    const body = encodeURIComponent(
+      `Name: ${name}\nCompany: ${company}\nEnquiry: ${topic}\n\nMessage:\n${message}`
+    );
+
+    window.location.href =
+      `mailto:Neoojade@gmail.com?subject=${subject}&body=${body}`;
+  });
 }
