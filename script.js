@@ -18,6 +18,7 @@ if (menu && nav) {
     link.addEventListener('click', () => {
       nav.classList.remove('open');
       menu.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-label', 'Open menu');
     });
   });
 }
@@ -29,29 +30,5 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-// Enquiry form
-const form = document.querySelector('#contact-form');
-
-if (form) {
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-
-    if (!form.reportValidity()) return;
-
-    const name = document.querySelector('#name').value.trim();
-    const company = document.querySelector('#company').value.trim();
-    const topic = document.querySelector('#topic').value;
-    const message = document.querySelector('#message').value.trim();
-
-    const subject = encodeURIComponent(
-      `PrimeWave Enquiry - ${topic}`
-    );
-
-    const body = encodeURIComponent(
-      `Name: ${name}\nCompany: ${company}\nEnquiry: ${topic}\n\nMessage:\n${message}`
-    );
-
-    window.location.href =
-      `mailto:Neoojade@gmail.com?subject=${subject}&body=${body}`;
-  });
-}
+// The enquiry form submits natively to Netlify Forms.
+// Keep its default submission; do not intercept it with a mailto link.
